@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal | Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { brandMaroon: '#5C1F1F', brandDark: '#000000' }}}}
+    </script>
+</head>
+<body class="bg-brandDark flex items-center justify-center min-h-screen">
+    <div class="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-md">
+        <div class="text-center mb-8">
+            <img src="/images/logo.jpeg" class="h-20 mx-auto mb-4">
+            <h2 class="text-2xl font-bold text-gray-800">Student & Parent Portal</h2>
+            <p class="text-gray-500">Enter your credentials to access grades</p>
+        </div>
+        <form class="space-y-6">
+            <div>
+                <label class="block text-sm font-bold mb-2">Student ID / Email</label>
+                <input type="text" class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-brandMaroon">
+            </div>
+            <div>
+                <label class="block text-sm font-bold mb-2">Password</label>
+                <input type="password" class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-brandMaroon">
+            </div>
+            <button type="button" class="w-full bg-brandMaroon text-white py-3 rounded-lg font-bold hover:bg-red-900 shadow-lg">Login to Dashboard</button>
+            <div class="text-center mt-4">
+                <a href="#" class="text-xs text-brandMaroon hover:underline">Forgot Password?</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

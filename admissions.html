@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admissions | Elite Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { brandMaroon: '#5C1F1F' }}}}
+    </script>
+</head>
+<body class="bg-gray-100">
+    <nav class="p-6 bg-white shadow-sm flex justify-between items-center">
+        <a href="/" class="text-brandMaroon font-bold text-xl">← Back to Home</a>
+        <h1 class="text-2xl font-bold">Admissions Portal</h1>
+    </nav>
+
+    <section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+        
+        <!-- Heading -->
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-black text-[#5C1F1F] uppercase tracking-tighter">Online Admission 2025</h2>
+            <p class="text-gray-500 font-bold mt-2">Secure your child's future today. Fill the form below.</p>
+        </div>
+
+        <div class="bg-white p-8 md:p-12 rounded-[30px] shadow-2xl border-t-8 border-[#5C1F1F]" id="admission-container">
+            
+            <!-- THE FORM -->
+            <form id="admission-form" action="https://formspree.io/f/xqeddnqn" method="POST" class="space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Student Name -->
+                    <div>
+                        <label class="block text-xs font-black text-gray-400 uppercase mb-2">Student Full Name</label>
+                        <input type="text" name="student_name" required placeholder="John Doe" 
+                               class="w-full p-4 bg-gray-50 border-2 border-transparent focus:border-[#5C1F1F] rounded-xl outline-none transition">
+                    </div>
+                    <!-- Grade/Class -->
+                    <div>
+                        <label class="block text-xs font-black text-gray-400 uppercase mb-2">Applying for Class</label>
+                        <select name="grade" required class="w-full p-4 bg-gray-50 border-2 border-transparent focus:border-[#5C1F1F] rounded-xl outline-none transition">
+                            <option value="">Select Grade</option>
+                            <option>Playgroup / Nursery</option>
+                            <option>Primary (1 - 5)</option>
+                            <option>Secondary (6 - 10)</option>
+                            <option>HSSC / A-Levels</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Parent Email -->
+                    <div>
+                        <label class="block text-xs font-black text-gray-400 uppercase mb-2">Parent Email Address</label>
+                        <input type="email" name="email" required placeholder="parent@example.com" 
+                               class="w-full p-4 bg-gray-50 border-2 border-transparent focus:border-[#5C1F1F] rounded-xl outline-none transition">
+                    </div>
+                    <!-- Phone Number -->
+                    <div>
+                        <label class="block text-xs font-black text-gray-400 uppercase mb-2">Phone Number</label>
+                        <input type="tel" name="phone" required placeholder="+92 300 1234567" 
+                               class="w-full p-4 bg-gray-50 border-2 border-transparent focus:border-[#5C1F1F] rounded-xl outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Message/Comments -->
+                <div>
+                    <label class="block text-xs font-black text-gray-400 uppercase mb-2">Additional Information (Optional)</label>
+                    <textarea name="message" rows="4" placeholder="Any specific requirements or questions?" 
+                              class="w-full p-4 bg-gray-50 border-2 border-transparent focus:border-[#5C1F1F] rounded-xl outline-none transition"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn" class="w-full bg-[#5C1F1F] text-white py-5 rounded-2xl font-black text-xl hover:bg-black transition-all shadow-xl flex items-center justify-center">
+                    <span id="btn-text">SUBMIT APPLICATION</span>
+                    <i id="btn-loader" class="fas fa-spinner fa-spin ml-3 hidden"></i>
+                </button>
+            </form>
+
+            <!-- SUCCESS MESSAGE (Hidden by default) -->
+            <div id="success-msg" class="hidden text-center py-10">
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-4xl"></i>
+                </div>
+                <h3 class="text-3xl font-black text-gray-800">Application Sent!</h3>
+                <p class="text-gray-500 mt-4 text-lg">Thank you for choosing Elite Academy. Our admissions officer will contact you within 24 hours.</p>
+                <button onclick="window.location.reload()" class="mt-8 text-[#5C1F1F] font-bold hover:underline">Submit another application</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="bg-brandDark text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2024 Elite Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById("admission-form");
+const successMsg = document.getElementById("success-msg");
+const submitBtn = document.getElementById("submit-btn");
+const btnText = document.getElementById("btn-text");
+const btnLoader = document.getElementById("btn-loader");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // Stop page from reloading
+
+    // Start Loading UI
+    submitBtn.disabled = true;
+    btnText.innerText = "SENDING...";
+    btnLoader.classList.remove("hidden");
+
+    const data = new FormData(form);
+
+    try {
+        const response = await fetch(form.action, {
+            method: form.method,
+            body: data,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            // SUCCESS!
+            form.classList.add("hidden"); // Hide the form
+            successMsg.classList.remove("hidden"); // Show success message
+            form.reset();
+        } else {
+            // ERROR from Formspree
+            alert("Oops! There was a problem. Please try again later.");
+            resetBtn();
+        }
+    } catch (error) {
+        // Network Error
+        alert("Network error. Please check your internet connection.");
+        resetBtn();
+    }
+});
+
+function resetBtn() {
+    submitBtn.disabled = false;
+    btnText.innerText = "SUBMIT APPLICATION";
+    btnLoader.classList.add("hidden");
+}
+    </script>
+</body>
+</html>

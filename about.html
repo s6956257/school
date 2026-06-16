@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | Elite Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { brandMaroon: '#5C1F1F', brandDark: '#000000' }}}}
+    </script>
+</head>
+<body>
+    <!-- Black Navbar -->
+    <nav class="bg-brandDark text-white p-6 flex justify-between items-center">
+        <div class="flex items-center"><img src="/images/logo.jpeg" class="h-12 "><span class="ml-4 font-bold">The Espiritual School & College</span></div>
+        <div class="space-x-6 font-bold uppercase text-xs">
+            <a href="/" class="hover:text-brandMaroon">Home</a>
+            <a href="/academics" class="hover:text-brandMaroon">Academics</a>
+        </div>
+    </nav>
+
+    <header class="bg-gray-100 py-20 text-center">
+        <h1 class="text-5xl font-bold text-brandMaroon mb-4">Our Legacy</h1>
+        <p class="text-xl text-gray-600">Established 1998 — Excellence in Every Step.</p>
+    </header>
+
+    <section class="max-w-6xl mx-auto py-20 px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div>
+            <h2 class="text-3xl font-bold mb-6 border-l-4 border-brandMaroon pl-4">Mission & Vision</h2>
+            <p class="text-gray-700 leading-relaxed mb-6">Our mission is to empower students to reach their full potential through a balanced education that promotes academic excellence, creativity, and integrity. We envision a community of lifelong learners who contribute positively to society.</p>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-brandMaroon/10 p-4 rounded">
+                    <h4 class="font-bold text-brandMaroon">Innovation</h4>
+                    <p class="text-sm">Modern labs & tech integration.</p>
+                </div>
+                <div class="bg-brandMaroon/10 p-4 rounded">
+                    <h4 class="font-bold text-brandMaroon">Values</h4>
+                    <p class="text-sm">Building character & ethics.</p>
+                </div>
+            </div>
+        </div>
+        <img src="/images/sir.jpeg" class="rounded-2xl shadow-2xl">
+    </section>
+</body>
+</html>

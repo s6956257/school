@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Gallery | Elite Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { brandMaroon: '#5C1F1F', brandDark: '#000000' }}}}
+    </script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-brandDark text-white p-6 mb-10"><a href="/" class="font-bold">← BACK TO HOME</a></nav>
+    
+    <div class="max-w-7xl mx-auto px-6">
+        <h1 class="text-4xl font-bold text-center mb-10">Campus Life in Pictures</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Repeat this div for more images -->
+            <div class="overflow-hidden rounded-xl shadow-lg group">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                <div class="p-4 bg-white"><p class="font-bold">Annual Sports Day 2024</p></div>
+            </div>
+            <div class="overflow-hidden rounded-xl shadow-lg group">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                <div class="p-4 bg-white"><p class="font-bold">Advanced Science Lab</p></div>
+            </div>
+            <div class="overflow-hidden rounded-xl shadow-lg group">
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef1460370e?auto=format&fit=crop&q=80" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                <div class="p-4 bg-white"><p class="font-bold">Graduation Ceremony</p></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

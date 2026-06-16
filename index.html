@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP SCHOOL| Excellence in Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="/images/logo.jpeg">
+    <meta name="description"
+        content="The Espiritual School & College - The best school for your child's future. Modern curriculum, expert teachers.">
+    <meta name="keywords" content="School, Education, Admission Open, The Espiritual School & College">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { brandMaroon: '#5C1F1F', brandDark: '#1A1A1A' } } }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .testimonial-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            transform: translateY(0);
+        }
+
+        .testimonial-slide {
+            transform: translateY(20px);
+        }
+    </style>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script> AOS.init(); </script>
+
+
+</head>
+
+<body class="bg-gray-50">
+
+    <a href="https://wa.me/+923349870943"
+        class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition z-[100]">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+    <!-- Admin Message Ticker -->
+    <div class="bg-brandMaroon text-white py-2 overflow-hidden whitespace-nowrap">
+        <div class="animate-marquee inline-block px-4">
+            📢 <b>NOTICE:</b>
+            <%= news %>
+        </div>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <div class="bg-gray-100 py-2 border-b hidden md:block">
+        <div
+            class="max-w-7xl mx-auto px-4 flex justify-between text-xs font-bold text-gray-600 uppercase tracking-widest">
+            <div class="flex gap-6">
+                <span><i class="fas fa-phone-alt text-brandMaroon mr-2"></i> +92 334 9870943</span>
+                <span><i class="fas fa-envelope text-brandMaroon mr-2"></i> info@ESPschool.edu</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-brandMaroon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-brandMaroon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-brandMaroon border-l pl-4">Espiritual</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Nav -->
+    <nav class="bg-black text-white sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-20">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <img src="/images/logo.jpeg" class="h-14">
+                <span class="ml-3 font-black text-xl tracking-tighter">The Espiritual School & College</span>
+            </div>
+
+            <!-- Desktop Menu (Hidden on Mobile) -->
+            <div class="hidden md:flex space-x-8 font-bold text-sm uppercase">
+                <a href="/" class="hover:text-red-500">Home</a>
+                <a href="/about" class="hover:text-red-500">About</a>
+                <a href="/academics" class="hover:text-red-500">Academics</a>
+                <a href="/admin-login" class="bg-white text-black px-4 py-2 rounded">Admin</a>
+            </div>
+
+            <!-- Mobile Menu Button (The 3 Lines) -->
+            <button id="menu-btn" class="md:hidden text-3xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-zinc-800">
+            <div class="flex flex-col p-6 space-y-4 font-bold uppercase text-center">
+                <a href="/" class="py-2 border-b border-zinc-800">Home</a>
+                <a href="/about" class="py-2 border-b border-zinc-800">About Us</a>
+                <a href="/admissions" class="py-2 border-b border-zinc-800">Admissions</a>
+                <a href="/admin-login" class="bg-brandMaroon py-3 rounded">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero -->
+    <header class="relative h-[500px] flex items-center justify-center text-white overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=80"
+            class="absolute inset-0 w-full h-full object-cover brightness-50">
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-5xl font-bold mb-4">Shaping the Future Together</h1>
+            <p class="text-xl mb-6">A tradition of excellence, a future of innovation.</p>
+            <a href="/admissions" class="bg-brandMaroon px-8 py-3 rounded font-bold hover:bg-red-900 transition">Apply
+                for 2025-26</a>
+        </div>
+    </header>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="py-20 bg-brandMaroon text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-12">Our Proud Achievements</h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <i class="fas fa-trophy text-5xl mb-4 text-yellow-400"></i>
+                    <h3 class="text-2xl font-bold">Top Board Positions</h3>
+                    <p class="opacity-80">Consistent 1st and 2nd positions in Board Examinations every year.</p>
+                </div>
+                <div>
+                    <i class="fas fa-medal text-5xl mb-4 text-yellow-400"></i>
+                    <h3 class="text-2xl font-bold">100% Success Rate</h3>
+                    <p class="opacity-80">Our students secure admissions in top medical and engineering universities.
+                    </p>
+                </div>
+                <div>
+                    <i class="fas fa-award text-5xl mb-4 text-yellow-400"></i>
+                    <h3 class="text-2xl font-bold">STEM Excellence</h3>
+                    <p class="opacity-80">National winners of Science and Robotics competitions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPCOMING EVENTS SECTION -->
+    <section class="pt-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-3xl font-black text-brandDark">Events & Announcements</h2>
+                    <div class="w-20 h-1 bg-brandMaroon mt-2"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Event 1 -->
+                <div class="flex gap-6 bg-gray-50 p-6 rounded-2xl hover:shadow-xl transition">
+                    <div
+                        class="bg-brandMaroon text-white p-4 rounded-xl text-center h-24 w-24 flex flex-col justify-center">
+                        <span class="text-2xl font-bold">15</span>
+                        <span class="text-xs uppercase">OCT</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Annual Prize Distribution</h4>
+                        <p class="text-gray-500 text-sm">Recognizing the academic and co-curricular achievements of our
+                            brilliant students.</p>
+                    </div>
+                </div>
+                <!-- Event 2 -->
+                <div class="flex gap-6 bg-gray-50 p-6 rounded-2xl hover:shadow-xl transition">
+                    <div
+                        class="bg-brandDark text-white p-4 rounded-xl text-center h-24 w-24 flex flex-col justify-center">
+                        <span class="text-2xl font-bold">22</span>
+                        <span class="text-xs uppercase">OCT</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Parent-Teacher Meeting</h4>
+                        <p class="text-gray-500 text-sm">A dedicated session to discuss student progress and future
+                            growth strategies.</p>
+                    </div>
+                </div>
+                <!-- event 3 -->
+                <div class="flex gap-6 bg-gray-50 p-6 rounded-2xl hover:shadow-xl transition">
+                    <div
+                        class="bg-brandMaroon text-white p-4 rounded-xl text-center h-24 w-24 flex flex-col justify-center">
+                        <span class="text-2xl font-bold">15</span>
+                        <span class="text-xs uppercase">OCT</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Annual Prize Distribution</h4>
+                        <p class="text-gray-500 text-sm">Recognizing the academic and co-curricular achievements of our
+                            brilliant students.</p>
+                    </div>
+                </div>
+                <!-- event 4 -->
+                <div class="flex gap-6 bg-gray-50 p-6 rounded-2xl hover:shadow-xl transition">
+                    <div
+                        class="bg-brandDark text-white p-4 rounded-xl text-center h-24 w-24 flex flex-col justify-center">
+                        <span class="text-2xl font-bold">22</span>
+                        <span class="text-xs uppercase">OCT</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Parent-Teacher Meeting</h4>
+                        <p class="text-gray-500 text-sm">A dedicated session to discuss student progress and future
+                            growth strategies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- NEW SECTION: PRINCIPAL'S MESSAGE -->
+    <section class="py-0 bg-white">
+        <div data-aos="fade-up" class="bg-white p-6"> ... </div>
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3 text-center">
+                    <div class="relative inline-block">
+                        <img src="/images/principle.png" alt="Principal"
+                            class="rounded-2xl shadow-2xl border-4 border-brandMaroon w-64 h-80 object-cover mx-auto">
+                        <div
+                            class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-brandMaroon text-white px-6 py-2 rounded shadow-lg whitespace-nowrap">
+                            <p class="font-bold">Sir. Afrasyab Asghar</p>
+                            <p class="text-xs">School Principal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3">
+                    <h2 class="text-3xl font-bold text-brandMaroon mb-6 flex items-center">
+                        <span class="w-12 h-1 bg-brandMaroon mr-4"></span> Message from our Principal
+                    </h2>
+                    <p class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                        "Welcome to ESP. Our mission is to provide an environment where every student feels valued,
+                        challenged, and inspired. We don't just teach subjects; we nurture character, curiosity, and the
+                        courage to lead in an ever-changing world."
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Since our founding, we have maintained a standard of academic rigor balanced with emotional
+                        wellbeing. We invite you to explore our campus and join our growing community of learners.
+                    </p>
+                    <a href="/about" class="text-brandMaroon font-bold hover:underline">Read Full Biography →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- <nav class="bg-brandDark text-white p-6 mb-10"><a href="/" class="font-bold">← BACK TO HOME</a></nav> -->
+    <section class="bg-gray-50 pt-20">
+
+        <div class="max-w-7xl mx-auto px-6">
+            <h1 class="text-4xl font-bold text-center mb-10">Campus Life in Pictures</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Repeat this div for more images -->
+                <div class="overflow-hidden rounded-xl shadow-lg group">
+                    <img src="/images/boys.jpeg"
+                        class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="p-4 bg-white">
+                        <p class="font-bold">Annual Sports Day 2025</p>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-lg group">
+                    <img src="/images/tour.jpeg"
+                        class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="p-4 bg-white">
+                        <p class="font-bold">Boys TOUR</p>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-lg group">
+                    <img src="/images/waqar.jpeg"
+                        class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="p-4 bg-white">
+                        <p class="font-bold">Graduation Ceremony</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+            <div
+                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border-b-4 border-transparent hover:border-brandMaroon group text-center">
+                <div
+                    class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brandMaroon transition">
+                    <i class="fas fa-chalkboard-teacher text-2xl text-brandMaroon group-hover:text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Expert Faculty</h3>
+                <p class="text-sm text-gray-500">Learn from experienced educators dedicated to student success.</p>
+            </div>
+            <div
+                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border-b-4 border-transparent hover:border-brandMaroon group text-center">
+                <div
+                    class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brandMaroon transition">
+                    <i class="fas fa-book-open text-2xl text-brandMaroon group-hover:text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Comprehensive Curriculum</h3>
+                <p class="text-sm text-gray-500">A balanced mix of academics, arts, and athletics for holistic growth.
+                </p>
+            </div>
+            <div
+                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border-b-4 border-transparent hover:border-brandMaroon group text-center">
+                <div
+                    class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brandMaroon transition">
+                    <i class="fas fa-microscope text-2xl text-brandMaroon group-hover:text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Modern Labs</h3>
+                <p class="text-sm text-gray-500">Equipped with the latest technology for STEM education.</p>
+            </div>
+            <div
+                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border-b-4 border-transparent hover:border-brandMaroon group text-center">
+                <div
+                    class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brandMaroon transition">
+                    <i class="fas fa-users text-2xl text-brandMaroon group-hover:text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Vibrant Community</h3>
+                <p class="text-sm text-gray-500">Join a diverse group of students and families committed to learning.
+                </p>
+    </section>
+
+    <!-- TESTIMONIAL SLIDER SECTION -->
+    <section
+        class="relative bg-[#1e3a8a] text-white min-h-[550px] md:min-h-[500px] flex items-center overflow-hidden py-10">
+
+        <!-- SLIDE 1 -->
+        <div class="slide block w-full px-6 md:px-20 transition-opacity duration-1000">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+                <div class="flex-1 space-y-6">
+                    <i class="fas fa-quote-left text-6xl opacity-20"></i>
+                    <p class="text-xl md:text-2xl italic leading-relaxed">
+                        "The Educators is the institution that has helped me achieve my dreams. Everything I am today is
+                        because of the vision and support of my teachers."
+                    </p>
+                    <div>
+                        <h2 class="text-4xl font-black uppercase">EIZA IQBAL</h2>
+                        <p class="text-blue-200 text-lg">2nd Position Lahore Board (Girls) — 1075/1100</p>
+                    </div>
+                </div>
+                <div class="flex-1 flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80"
+                        class="w-64 h-64 md:w-[400px] md:h-[400px] rounded-full border-8 border-white/20 object-cover shadow-2xl">
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide hidden w-full px-6 md:px-20 transition-opacity duration-1000">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+                <div class="flex-1 space-y-6">
+                    <i class="fas fa-quote-left text-6xl opacity-20"></i>
+                    <p class="text-xl md:text-2xl italic leading-relaxed">
+                        "The school's science labs and mentorship allowed me to innovate and win the National Robotics
+                        Competition. I am grateful to my mentors."
+                    </p>
+                    <div>
+                        <h2 class="text-4xl font-black uppercase">AHMED RAZA</h2>
+                        <p class="text-blue-200 text-lg">National Robotics Winner — 2024</p>
+                    </div>
+                </div>
+                <div class="flex-1 flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1523240715639-99a8088fb98b?auto=format&fit=crop&q=80"
+                        class="w-64 h-64 md:w-[400px] md:h-[400px] rounded-full border-8 border-white/20 object-cover shadow-2xl">
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide hidden w-full px-6 md:px-20 transition-opacity duration-1000">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+                <div class="flex-1 space-y-6">
+                    <i class="fas fa-quote-left text-6xl opacity-20"></i>
+                    <p class="text-xl md:text-2xl italic leading-relaxed">
+                        "I learned that character and values are as important as grades. Elite Academy shaped me into a
+                        confident leader for the future."
+                    </p>
+                    <div>
+                        <h2 class="text-4xl font-black uppercase">SARA KHAN</h2>
+                        <p class="text-blue-200 text-lg">Student Council Head — Class of 2024</p>
+                    </div>
+                </div>
+                <div class="flex-1 flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80"
+                        class="w-64 h-64 md:w-[400px] md:h-[400px] rounded-full border-8 border-white/20 object-cover shadow-2xl">
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="absolute bottom-10 right-10 flex gap-4 z-50">
+            <button onclick="changeSlide(-1)"
+                class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/30 border border-white/20 flex items-center justify-center transition">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="changeSlide(1)"
+                class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/30 border border-white/20 flex items-center justify-center transition">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+
+    <section class="py-10 text-center">
+        <div data-aos="fade-up" class="bg-white p-6"> ... </div>
+        <div class="flex justify-center gap-10">
+            <div>
+                <p class="text-4xl font-bold text-brandMaroon" id="dailyVisits">0</p>
+                <p>Today's Visitors</p>
+            </div>
+            <div class="border-l-2 h-16"></div>
+            <div>
+                <p class="text-4xl font-bold text-brandMaroon" id="weeklyVisits">0</p>
+                <p>This Week</p>
+            </div>
+        </div>
+    </section>
+    <!-- Stats -->
+    <section class="bg-brandDark text-white py-12 text-center">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+                <p class="text-3xl font-bold">100%</p>
+                <p class="text-sm opacity-80">College Prep</p>
+            </div>
+            <div>
+                <p class="text-3xl font-bold">12:1</p>
+                <p class="text-sm opacity-80">Student Ratio</p>
+            </div>
+            <div>
+                <p class="text-3xl font-bold">30+</p>
+                <p class="text-sm opacity-80">Sports & Arts</p>
+            </div>
+            <div>
+                <p class="text-3xl font-bold">5000+</p>
+                <p class="text-sm opacity-80">Alumni</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-[#111] text-white pt-16 pb-8 border-t-4 border-[#5C1F1F]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+
+            <!-- Column 1: School Info -->
+            <div class="space-y-6">
+                <div class="flex items-center">
+                    <img src="/images/logo.jpeg" class="h-16  mr-3">
+                    <div class="border-l pl-3 border-gray-700">
+                        <h2 class="text-xl font-black leading-tight">The<br>Espiritual</h2>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Empowering students to achieve excellence through a balanced curriculum, expert faculty, and
+                    state-of-the-art facilities. Join us in shaping the leaders of tomorrow.
+                </p>
+                <!-- Social Accounts -->
+                <div class="flex space-x-4 pt-2">
+                    <a href="#"
+                        class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#5C1F1F] transition duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#5C1F1F] transition duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#5C1F1F] transition duration-300">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="space-y-6">
+                <h3 class="text-lg font-bold border-b-2 border-[#5C1F1F] inline-block pb-1 uppercase tracking-wider">
+                    Quick Links</h3>
+                <ul class="space-y-3 text-gray-400 text-sm font-semibold">
+                    <li><a href="/" class="hover:text-[#5C1F1F] transition flex items-center"><i
+                                class="fas fa-chevron-right text-[10px] mr-2"></i> Home</a></li>
+                    <li><a href="/about" class="hover:text-[#5C1F1F] transition flex items-center"><i
+                                class="fas fa-chevron-right text-[10px] mr-2"></i> About Our School</a></li>
+                    <li><a href="/admissions" class="hover:text-[#5C1F1F] transition flex items-center"><i
+                                class="fas fa-chevron-right text-[10px] mr-2"></i> Admissions 2025</a></li>
+                    <li><a href="/academics" class="hover:text-[#5C1F1F] transition flex items-center"><i
+                                class="fas fa-chevron-right text-[10px] mr-2"></i> Academic Programs</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact Details -->
+            <div class="space-y-6">
+                <h3 class="text-lg font-bold border-b-2 border-[#5C1F1F] inline-block pb-1 uppercase tracking-wider">
+                    Contact Us</h3>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-[#5C1F1F] mt-1 mr-3"></i>
+                        <span>Imamia Colony Road,<br>Main City Center, Lahore</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone-alt text-[#5C1F1F] mr-3"></i>
+                        <span>+92 334 9870943</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope text-[#5C1F1F] mr-3"></i>
+                        <span>admissions@theespiritual.edu</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Location/Action -->
+            <div class="space-y-6">
+                <h3 class="text-lg font-bold border-b-2 border-[#5C1F1F] inline-block pb-1 uppercase tracking-wider">
+                    Working Hours</h3>
+                <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800">
+                    <p class="text-sm text-gray-300"><b>Mon - Fri:</b> 08:00 AM - 02:00 PM</p>
+                    <p class="text-sm text-gray-300"><b>Saturday:</b> 08:00 AM - 12:00 PM</p>
+                    <p class="text-sm text-red-500 font-bold mt-2"><b>Sunday:</b> Closed</p>
+                </div>
+                <a href="/admissions"
+                    class="block w-full text-center bg-[#5C1F1F] py-3 rounded-lg font-black text-sm hover:bg-white hover:text-black transition duration-300">
+                    APPLY FOR ADMISSION
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Bottom Bar -->
+        <div
+            class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+            <p>© 2025 The Espiritual - A Project of Excellence. All Rights Reserved.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Service</a>
+                <a href="/admin-login" class="text-[#5C1F1F] font-bold">Principal Login</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <!-- <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        class="fixed bottom-6 right-6 bg-[#5C1F1F] text-white w-12 h-12 rounded-full shadow-2xl z-[999] hover:scale-110 transition flex items-center justify-center">
+        <i class="fas fa-arrow-up"></i>
+    </button> -->
+
+    <script>
+        // Fetch stats from backend
+        fetch('/api/admin/stats').then(res => res.json()).then(data => {
+            document.getElementById('dailyVisits').innerText = data.dailyVisits;
+            document.getElementById('weeklyVisits').innerText = data.weeklyVisits;
+        });
+    </script>
+    <script>
+        // JS for Mobile Navbar Toggle
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            // Change icon from Bars to X when open
+            const icon = btn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        let slideIndex = 0;
+        const allSlides = document.querySelectorAll('.slide');
+
+        function showSlides(n) {
+            // 1. Hide every single slide using Tailwind's 'hidden' class
+            allSlides.forEach(s => {
+                s.classList.add('hidden');
+                s.classList.remove('block');
+            });
+
+            // 2. Adjust the index if it goes out of bounds
+            if (n >= allSlides.length) { slideIndex = 0; }
+            if (n < 0) { slideIndex = allSlides.length - 1; }
+
+            // 3. Show ONLY the current slide
+            allSlides[slideIndex].classList.remove('hidden');
+            allSlides[slideIndex].classList.add('block');
+        }
+
+        // Function for the buttons
+        function changeSlide(n) {
+            slideIndex += n;
+            showSlides(slideIndex);
+        }
+
+        // Optional: Auto-play every 7 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 7000);
+    </script>
+
+    <style>
+        @keyframes marquee {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .animate-marquee {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+    </style>
+</body>
+
+</html>
